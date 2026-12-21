@@ -25,9 +25,9 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test {
         try IETF.RFC.`5802`.Exchange(first: .init(first), server: .init(server), final: .init(final))
     }
 
-    static func credential(_ password: String, for exchange: IETF.RFC.`5802`.Exchange) -> IETF.RFC.`5802`.Credential {
-        IETF.RFC.`5802`.Mechanism.sha256.credential(
-            password: Array(password.utf8),
+    static func credential(_ password: String, for exchange: IETF.RFC.`5802`.Exchange) throws -> IETF.RFC.`5802`.Credential {
+        try IETF.RFC.`5802`.Mechanism.sha256.credential(
+            password: .init(password),
             salt: exchange.server.salt,
             iterations: exchange.server.iterations
         )
@@ -48,7 +48,7 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test.Unit {
         let mechanism = IETF.RFC.`5802`.Mechanism.sha256
         let first = try IETF.RFC.`5802`.Message.Client.First(Test.first)
         let server = try IETF.RFC.`5802`.Message.Server.First(Test.server)
-        let keys = mechanism.keys(password: Array("pencil".utf8), salt: server.salt, iterations: server.iterations)
+        let keys = try mechanism.keys(password: .init("pencil"), salt: server.salt, iterations: server.iterations)
         let final = try mechanism.final(after: first, server, keys: keys)
         #expect(final.text == Test.final)
         let exchange = IETF.RFC.`5802`.Exchange(first: first, server: server, final: final)
@@ -58,7 +58,7 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test.Unit {
     @Test
     func `the server of RFC 7677 section 3 accepts the proof and signs`() throws {
         let exchange = try Test.exchange()
-        let credential = Test.credential("pencil", for: exchange)
+        let credential = try Test.credential("pencil", for: exchange)
         #expect(IETF.RFC.`5802`.Mechanism.sha256.verify(exchange, credential: credential))
         #expect(IETF.RFC.`5802`.Mechanism.sha256.final(for: exchange, credential: credential).text == Test.verifier)
     }
@@ -71,14 +71,15 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test.`Edge Case` {
     @Test
     func `the server refuses a wrong password`() throws {
         let exchange = try Test.exchange()
-        #expect(!IETF.RFC.`5802`.Mechanism.sha256.verify(exchange, credential: Test.credential("Pencil", for: exchange)))
+        let credential = try Test.credential("Pencil", for: exchange)
+        #expect(!IETF.RFC.`5802`.Mechanism.sha256.verify(exchange, credential: credential))
     }
 
     @Test
     func `the client refuses a signature of SCRAM-SHA-1`() throws {
         let exchange = try Test.exchange()
-        let keys = IETF.RFC.`5802`.Mechanism.sha1.keys(
-            password: Array("pencil".utf8),
+        let keys = try IETF.RFC.`5802`.Mechanism.sha1.keys(
+            password: .init("pencil"),
             salt: exchange.server.salt,
             iterations: exchange.server.iterations
         )
