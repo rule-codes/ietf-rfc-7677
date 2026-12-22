@@ -1,6 +1,6 @@
 # ietf-rfc-7677
 
-Use this package to run SCRAM-SHA-256, the SCRAM mechanism of RFC 7677, as a client or as a server. It adds `IETF.RFC.`5802`.Mechanism.sha256` to ietf-rfc-5802, which holds the messages and the exchange. The hash is SHA-256 of FIPS 180-4, through HMAC of ietf-rfc-2104 and PBKDF2 of ietf-rfc-8018.
+Use this package to run SCRAM-SHA-256, the SCRAM mechanism of RFC 7677, as a client or as a server. The mechanism is `IETF.RFC.`7677`.Mechanism.sha256`; ietf-rfc-5802 holds its type, the messages and the exchange. The hash is SHA-256 of FIPS 180-4, through HMAC of ietf-rfc-2104 and PBKDF2 of ietf-rfc-8018.
 
 ## Laws
 

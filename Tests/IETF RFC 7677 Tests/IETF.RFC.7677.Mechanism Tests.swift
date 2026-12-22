@@ -1,16 +1,16 @@
 import IETF_RFC_7677
 import Testing
 
-enum `IETF.RFC.5802.Mechanism Tests` {}
+enum `IETF.RFC.7677.Mechanism Tests` {}
 
-extension `IETF.RFC.5802.Mechanism Tests` {
+extension `IETF.RFC.7677.Mechanism Tests` {
     @Suite struct Test {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 }
 
-extension `IETF.RFC.5802.Mechanism Tests`.Test {
+extension `IETF.RFC.7677.Mechanism Tests`.Test {
 
     static let first = "n,,n=user,r=rOprNGfwEbeRWgbNEkqO"
 
@@ -26,7 +26,7 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test {
     }
 
     static func credential(_ password: String, for exchange: IETF.RFC.`5802`.Exchange) throws -> IETF.RFC.`5802`.Credential {
-        try IETF.RFC.`5802`.Mechanism.sha256.credential(
+        try IETF.RFC.`7677`.Mechanism.sha256.credential(
             password: .init(password),
             salt: exchange.server.salt,
             iterations: exchange.server.iterations
@@ -34,18 +34,18 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test {
     }
 }
 
-extension `IETF.RFC.5802.Mechanism Tests`.Test.Unit {
+extension `IETF.RFC.7677.Mechanism Tests`.Test.Unit {
 
-    typealias Test = `IETF.RFC.5802.Mechanism Tests`.Test
+    typealias Test = `IETF.RFC.7677.Mechanism Tests`.Test
 
     @Test
     func `the mechanism is named SCRAM-SHA-256`() {
-        #expect(IETF.RFC.`5802`.Mechanism.sha256.name == "SCRAM-SHA-256")
+        #expect(IETF.RFC.`7677`.Mechanism.sha256.name == "SCRAM-SHA-256")
     }
 
     @Test
     func `the client of RFC 7677 section 3 sends its final message and accepts the signature`() throws {
-        let mechanism = IETF.RFC.`5802`.Mechanism.sha256
+        let mechanism = IETF.RFC.`7677`.Mechanism.sha256
         let first = try IETF.RFC.`5802`.Message.Client.First(Test.first)
         let server = try IETF.RFC.`5802`.Message.Server.First(Test.server)
         let keys = try mechanism.keys(password: .init("pencil"), salt: server.salt, iterations: server.iterations)
@@ -59,20 +59,20 @@ extension `IETF.RFC.5802.Mechanism Tests`.Test.Unit {
     func `the server of RFC 7677 section 3 accepts the proof and signs`() throws {
         let exchange = try Test.exchange()
         let credential = try Test.credential("pencil", for: exchange)
-        #expect(IETF.RFC.`5802`.Mechanism.sha256.verify(exchange, credential: credential))
-        #expect(IETF.RFC.`5802`.Mechanism.sha256.final(for: exchange, credential: credential).text == Test.verifier)
+        #expect(IETF.RFC.`7677`.Mechanism.sha256.verify(exchange, credential: credential))
+        #expect(IETF.RFC.`7677`.Mechanism.sha256.final(for: exchange, credential: credential).text == Test.verifier)
     }
 }
 
-extension `IETF.RFC.5802.Mechanism Tests`.Test.`Edge Case` {
+extension `IETF.RFC.7677.Mechanism Tests`.Test.`Edge Case` {
 
-    typealias Test = `IETF.RFC.5802.Mechanism Tests`.Test
+    typealias Test = `IETF.RFC.7677.Mechanism Tests`.Test
 
     @Test
     func `the server refuses a wrong password`() throws {
         let exchange = try Test.exchange()
         let credential = try Test.credential("Pencil", for: exchange)
-        #expect(!IETF.RFC.`5802`.Mechanism.sha256.verify(exchange, credential: credential))
+        #expect(!IETF.RFC.`7677`.Mechanism.sha256.verify(exchange, credential: credential))
     }
 
     @Test
