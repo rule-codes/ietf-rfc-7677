@@ -1,9 +1,30 @@
 # ietf-rfc-7677
 
-Use this package to run SCRAM-SHA-256, the SCRAM mechanism of RFC 7677, as a client or as a server. The mechanism is `IETF.RFC.`7677`.Mechanism.sha256`; ietf-rfc-5802 holds its type, the messages and the exchange. The hash is SHA-256 of FIPS 180-4, through HMAC of ietf-rfc-2104 and PBKDF2 of ietf-rfc-8018.
+SCRAM-SHA-256, RFC 7677
 
-## Laws
+Class: standard.
 
-- The client and the server of the example in RFC 7677 section 3 produce its messages byte for byte.
-- The mechanism's name is `SCRAM-SHA-256`. A server that offers channel binding names `SCRAM-SHA-256-PLUS` itself and passes its channel binding data to the exchange.
-- Every other law is that of ietf-rfc-5802.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-7677", branch: "main")`
+- `.product(name: "IETF RFC 7677", package: "ietf-rfc-7677")`
+
+## Products
+
+- `IETF RFC 7677` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_7677
+
+- `IETF.RFC.7677` (enum)
