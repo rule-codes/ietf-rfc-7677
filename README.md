@@ -28,3 +28,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IETF_RFC_7677
 
 - `IETF.RFC.7677` (enum)
+- `IETF.RFC.7677.Mechanism` (enum)
