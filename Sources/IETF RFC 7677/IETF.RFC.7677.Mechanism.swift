@@ -3,7 +3,7 @@ public import IETF_RFC_5802
 
 extension IETF.RFC.`7677` {
 
-    @frozen public enum Mechanism {}
+    public enum Mechanism {}
 }
 
 extension IETF.RFC.`7677`.Mechanism {
